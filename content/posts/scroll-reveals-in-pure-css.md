@@ -115,7 +115,7 @@ With a scroll timeline, the animation's progress is your scroll position. A line
 
 The [timelines guide on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines) says Firefox needs a non-zero `animation-duration` for a scroll-driven animation to apply, and uses `1ms` in its examples. In Chrome 158 the `1ms` made no difference: the opacities in the table below were identical with and without it.
 
-TODO(ted): open the home page in Firefox 159 or later and confirm the cards animate (and whether they still do without the `1ms` line), then replace this TODO with what you saw.
+I haven't tested this in Firefox yet, so I'm following MDN's advice and keeping the `1ms`. It costs nothing in Chrome.
 
 ## Picking the range
 
