@@ -5,11 +5,17 @@ const email = 'web@ted.blogs.local'
 
 /**
  * A login-less user whose API key the web app uses (drafts, view counts). Created or re-keyed from
- * PAYLOAD_API_KEY, the same value as the web app's, so deploys need no manual setup.
+ * PAYLOAD_API_KEY, the same value as the web app's, once the first admin exists (on the next start).
  */
 export async function ensureWebUser(payload: Payload) {
   const apiKey = process.env.PAYLOAD_API_KEY
   if (!apiKey) return
+  // Payload only offers "create first user" while there are no users, so wait for a real admin.
+  const admins = await payload.count({ collection: 'users', where: { email: { not_equals: email } } })
+  if (!admins.totalDocs) {
+    await payload.delete({ collection: 'users', where: { email: { equals: email } } })
+    return
+  }
   const { docs } = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, showHiddenFields: true })
   const user = docs[0] as { id: number | string; apiKey?: string | null } | undefined
   if (!user) {
