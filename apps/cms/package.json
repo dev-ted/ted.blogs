@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "post:import": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/import-post.ts",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed.ts",
-    "vercel-build": "pnpm payload migrate && pnpm build"
+    "vercel-build": "if [ \"$VERCEL_ENV\" = production ]; then pnpm payload migrate; fi && pnpm build"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.95.0",

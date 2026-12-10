@@ -88,14 +88,16 @@ Two Vercel projects from this repo:
 
 | Project | Root directory | Build command | Domain |
 |---|---|---|---|
-| ted-blogs-cms | `apps/cms` | `pnpm vercel-build` (runs migrations, then `next build`) | `cms.frontendted.co.za` |
+| ted-blogs-cms | `apps/cms` | `pnpm vercel-build` (production runs migrations, then `next build`) | `cms.frontendted.co.za` |
 | ted-blogs-web | `apps/web` | default (`vite build`, Nitro picks the Vercel preset) | `blog.frontendted.co.za` |
 
-1. Create a Neon project and copy the pooled connection string into the CMS project's env.
-2. Add every variable from the tables above to the matching Vercel project (Production and Preview).
-3. Deploy the CMS first, create your admin user, then enable an API key on a user for the web app and copy it into `PAYLOAD_API_KEY`.
-4. Deploy the web app. Add both subdomains in Vercel → Domains and point DNS at Vercel.
-5. Publish a post and check `/api/revalidate` appears in the web project's logs.
+Both projects exist in the `devteds-projects` team, deploy from `main`, and have their domains attached.
+
+- The Neon store `ted-code-blogs` is connected to ted-blogs-cms, so `DATABASE_URL` is set by the integration.
+- Non-secret vars (URLs, `EMAIL_FROM`, `CLOUDINARY_CLOUD_NAME`) are set on both projects.
+- Secrets: run `bash scripts/vercel-secrets.sh`. It generates `PAYLOAD_SECRET`, `PAYLOAD_API_KEY`, `PREVIEW_SECRET` and `REVALIDATE_SECRET`, asks for the Cloudinary and Resend keys, and sets them all on both projects.
+- The CMS creates the web app's API user from `PAYLOAD_API_KEY` on startup. After the first deploy, open `/admin` on the CMS and create your admin user.
+- Emails (password reset) need `frontendted.co.za` verified in Resend → Domains.
 
 Both subdomains share `frontendted.co.za`, so the preview cookie works inside the admin's live-preview iframe.
 
