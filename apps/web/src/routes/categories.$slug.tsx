@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/json-ld'
 import { NotFound, PostGridSkeleton } from '@/components/states'
 import { pageFromSearch } from '@/lib/format'
 import { getTaxonomyPage } from '@/lib/payload/queries'
-import { breadcrumbs, seo } from '@/lib/seo'
+import { breadcrumbs, seo, termDescription } from '@/lib/seo'
 
 export const Route = createFileRoute('/categories/$slug')({
   validateSearch: pageFromSearch,
@@ -17,10 +17,11 @@ export const Route = createFileRoute('/categories/$slug')({
   },
   head: ({ loaderData, params }) =>
     seo({
-      title: loaderData ? `Category: ${loaderData.term.title}` : 'Category not found',
-      description: loaderData && 'description' in loaderData.term && loaderData.term.description ? loaderData.term.description : undefined,
-      path: `/categories/${params.slug}${loaderData && loaderData.posts.page > 1 ? `?page=${loaderData.posts.page}` : ''}`,
-      noindex: !loaderData,
+      title: loaderData ? `${loaderData.term.title} articles` : 'Category not found',
+      description: loaderData && (('description' in loaderData.term && loaderData.term.description) || termDescription(loaderData.term.title, loaderData.posts.docs)),
+      path: `/categories/${params.slug}`,
+      page: loaderData?.posts.page,
+      noindex: !loaderData?.posts.docs.length,
     }),
   pendingComponent: () => <PostGridSkeleton />,
   notFoundComponent: () => <NotFound title="Category not found" body="There's no category with that name. Browse all posts instead." />,

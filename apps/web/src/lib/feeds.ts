@@ -15,9 +15,9 @@ export const allPosts = (limit = 0) =>
   payloadFetch<Paginated<PostSummary>>('posts', {
     where: published,
     sort: '-publishedAt',
-    select: { slug: true, title: true, excerpt: true, publishedAt: true, updatedAt: true, author: true },
+    select: { slug: true, title: true, excerpt: true, publishedAt: true, updatedAt: true, author: true, categories: true, tags: true },
     ...(limit ? { limit } : { pagination: false }),
   })
 
 export const allSlugs = (collection: 'categories' | 'tags' | 'authors') =>
-  payloadFetch<Paginated<{ slug: string; updatedAt: string }>>(collection, { select: { slug: true, updatedAt: true }, pagination: false, depth: 0 })
+  payloadFetch<Paginated<{ id: number; slug: string; title?: string; updatedAt: string }>>(collection, { select: { slug: true, title: true, updatedAt: true }, pagination: false, depth: 0 })

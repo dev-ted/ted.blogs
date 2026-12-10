@@ -12,7 +12,7 @@ import { cld, imageProps } from '@/lib/payload/image'
 import { getPost, recordView } from '@/lib/payload/queries'
 import { populated, populatedList } from '@/lib/payload/types'
 import type { PostDetail } from '@/lib/payload/types'
-import { breadcrumbs, seo } from '@/lib/seo'
+import { breadcrumbs, personLd, seo } from '@/lib/seo'
 import { SITE, absoluteUrl } from '@/lib/site'
 import { tocFromHtml } from '@/lib/toc'
 
@@ -69,7 +69,11 @@ function postJsonLd(post: PostDetail) {
     dateModified: post.updatedAt,
     ...(post.readingTime ? { timeRequired: `PT${post.readingTime}M` } : {}),
     keywords: populatedList(post.tags).map((t) => t.title).join(', ') || undefined,
-    author: author ? { '@type': 'Person', name: author.name, url: absoluteUrl(`/authors/${author.slug}`) } : undefined,
+    articleSection: populatedList(post.categories)[0]?.title,
+    inLanguage: 'en-ZA',
+    isPartOf: { '@id': absoluteUrl('/#blog') },
+    author: author ? personLd(author) : undefined,
+    citation: post.references?.length ? post.references.map((r) => r.url) : undefined,
     publisher: { '@type': 'Person', name: 'Ted', url: SITE.portfolio },
   }
 }

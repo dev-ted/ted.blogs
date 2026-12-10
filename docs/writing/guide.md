@@ -88,6 +88,19 @@ This blog does not publish things that aren't true. The rules:
 - Supported Markdown: headings (`##`–`####`), paragraphs, bold, italic, inline code, links, lists, blockquotes, horizontal rules, tables, and fenced code (with optional `title="…"`). Images are uploaded and inserted in the admin, not in Markdown.
 - The cover image is generated from the title and the first category unless a cover is uploaded. Add categories and tags that already exist in the CMS (by slug).
 
+## Getting found: search and AI tools
+
+Google's advice for AI answers is the same as for search: first-hand, accurate posts that add something the top results don't. No keyword stuffing, and no near-duplicate posts for each way of phrasing a question.
+
+- [ ] **One search phrase per post.** Type the topic into Google, pick a phrase from the autocomplete suggestions, and read the top results. Write down what this post adds (a real build, a measured result, a bug nobody mentions). If nothing, pick another angle.
+- [ ] **Put the phrase where readers look:** the title, the slug, the first paragraph and one `##` heading, in natural words. Never change the slug after publishing.
+- [ ] **SEO tab in the CMS:** a meta title of about 60 characters or fewer (Google cuts long ones) and a meta description that answers "why click this one?".
+- [ ] **Answer early.** The first paragraph or two should answer the main question on their own, so a reader or an AI tool can quote them.
+- [ ] **Link both ways:** link to one or two related ted.blogs posts, then edit an older post to link to the new one.
+- [ ] **Category, tags, cover and alt text** set. Reuse existing tags; a tag with one post isn't worth a page.
+- [ ] **After publishing:** paste the URL into Search Console → URL inspection → Request indexing, and share the post somewhere people can link to it.
+- [ ] **After three months:** check Search Console for queries ranked about 5 to 20 and improve the matching section. Re-check dated claims, such as browser support.
+
 ## Before publishing: checklist
 
 - [ ] One clear topic, one reader, and the opening says what they'll get.

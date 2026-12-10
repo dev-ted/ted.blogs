@@ -11,7 +11,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx}\"",
     "check": "prettier --check \"**/*.{ts,tsx,js,jsx}\"",
     "typecheck": "tsc --noEmit",
-    "test": "node src/lib/toc.test.ts && node src/lib/search.test.ts && node src/lib/confirm-token.test.ts"
+    "test": "node src/lib/toc.test.ts && node src/lib/search.test.ts && node src/lib/confirm-token.test.ts && node src/lib/sitemap.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

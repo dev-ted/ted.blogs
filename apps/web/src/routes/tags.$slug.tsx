@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/json-ld'
 import { NotFound, PostGridSkeleton } from '@/components/states'
 import { pageFromSearch } from '@/lib/format'
 import { getTaxonomyPage } from '@/lib/payload/queries'
-import { breadcrumbs, seo } from '@/lib/seo'
+import { breadcrumbs, seo, termDescription } from '@/lib/seo'
 
 export const Route = createFileRoute('/tags/$slug')({
   validateSearch: pageFromSearch,
@@ -17,10 +17,11 @@ export const Route = createFileRoute('/tags/$slug')({
   },
   head: ({ loaderData, params }) =>
     seo({
-      title: loaderData ? `Tag: ${loaderData.term.title}` : 'Tag not found',
-      description: loaderData && 'description' in loaderData.term && loaderData.term.description ? loaderData.term.description : undefined,
-      path: `/tags/${params.slug}${loaderData && loaderData.posts.page > 1 ? `?page=${loaderData.posts.page}` : ''}`,
-      noindex: !loaderData,
+      title: loaderData ? `${loaderData.term.title} articles` : 'Tag not found',
+      description: loaderData && (('description' in loaderData.term && loaderData.term.description) || termDescription(loaderData.term.title, loaderData.posts.docs)),
+      path: `/tags/${params.slug}`,
+      page: loaderData?.posts.page,
+      noindex: !loaderData?.posts.docs.length,
     }),
   pendingComponent: () => <PostGridSkeleton />,
   notFoundComponent: () => <NotFound title="Tag not found" body="There's no tag with that name. Browse all posts instead." />,

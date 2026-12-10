@@ -33,7 +33,8 @@ export const Route = createFileRoute('/')({
     }
   },
   head: ({ loaderData }) => {
-    const base = seo({ path: '/' })
+    const page = loaderData?.latest.page ?? 1
+    const base = seo({ path: '/', page, noindex: page > 1 && !loaderData?.latest.docs.length })
     const hero = imageProps(populated(loaderData?.hero?.coverImage))
     // Preload the LCP image so it starts downloading before the stylesheet is parsed.
     const preload = hero ? [{ rel: 'preload', as: 'image', imageSrcSet: hero.srcSet, imageSizes: HERO_SIZES, fetchPriority: 'high' as const }] : []
@@ -49,7 +50,16 @@ function HomePage() {
 
   return (
     <main id="main">
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Blog', name: SITE.name, description: SITE.tagline, url: absoluteUrl('/') }} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          // WebSite sets the site name Google shows; Blog describes what it is.
+          '@graph': [
+            { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.name, alternateName: 'Ted Blogs', url: absoluteUrl('/'), inLanguage: 'en-ZA' },
+            { '@type': 'Blog', '@id': absoluteUrl('/#blog'), name: SITE.name, description: SITE.description, url: absoluteUrl('/'), isPartOf: { '@id': absoluteUrl('/#website') } },
+          ],
+        }}
+      />
       {latest.page === 1 && <Hero post={hero} />}
 
       {empty ? (
@@ -68,7 +78,10 @@ function HomePage() {
         <>
           {top.length > 0 && <TopPosts posts={top} />}
           <section aria-labelledby="latest-title" className="mx-auto mt-24 max-w-6xl px-4 sm:px-6">
-            <SectionHeading id="latest-title">{latest.page === 1 ? 'Latest' : `Latest, page ${latest.page}`}</SectionHeading>
+            {/* Later pages have no hero, so this is their h1. */}
+            <SectionHeading id="latest-title" as={latest.page === 1 ? 'h2' : 'h1'}>
+              {latest.page === 1 ? 'Latest' : `Latest, page ${latest.page}`}
+            </SectionHeading>
             <PostGrid
               posts={latest.docs}
               empty={
@@ -93,11 +106,11 @@ function HomePage() {
   )
 }
 
-function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
+function SectionHeading({ id, as: Tag = 'h2', children }: { id: string; as?: 'h1' | 'h2'; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="reveal font-display mb-8 text-[clamp(2.25rem,4.5vw,3.25rem)]">
+    <Tag id={id} className="reveal font-display mb-8 text-[clamp(2.25rem,4.5vw,3.25rem)]">
       {children}
-    </h2>
+    </Tag>
   )
 }
 

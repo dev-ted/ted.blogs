@@ -15,13 +15,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      
     ],
     links: [
       { rel: 'preload', href: instrumentSans, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'alternate', type: 'application/rss+xml', title: `${SITE.name} RSS`, href: '/rss.xml' },
+      { rel: 'describedby', type: 'text/plain', href: '/llms.txt' },
     ],
     scripts: [{ children: themeScript }],
   }),
