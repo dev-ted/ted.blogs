@@ -6,13 +6,32 @@ const btn = 'inline-flex h-10 items-center rounded-full px-5 text-sm font-medium
 
 export function EmptyState({ title, body, action }: { title: string; body: string; action?: React.ReactNode }) {
   return (
-    <div className="rounded-[24px] border bg-card/60 px-6 py-16 text-center">
-      <p className="text-lg font-semibold tracking-[-0.02em]">{title}</p>
-      <p className="mx-auto mt-2 max-w-md text-muted-foreground">{body}</p>
-      {action && <div className="mt-6">{action}</div>}
+    <div className="relative overflow-hidden rounded-[24px] border bg-card/60 px-6 py-14 text-center">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 max-w-md rounded-full bg-accent/10 blur-3xl" />
+      <GhostCards />
+      <p className="relative mt-8 text-xl font-semibold tracking-[-0.02em]">{title}</p>
+      <p className="relative mx-auto mt-2 max-w-md text-muted-foreground">{body}</p>
+      {action && <div className="relative mt-6 flex flex-wrap justify-center gap-3">{action}</div>}
     </div>
   )
 }
+
+/** Three stacked post cards, the back two faded: "posts go here". Decorative. */
+function GhostCards() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto h-28 w-44">
+      <div className="absolute inset-x-6 top-0 h-20 rounded-2xl border border-dashed border-foreground/25" />
+      <div className="absolute inset-x-3 top-3 h-20 rounded-2xl border border-foreground/15 bg-card/80" />
+      <div className="absolute inset-x-0 top-6 rounded-2xl border bg-card p-2 shadow-lg shadow-black/20">
+        <div className="h-9 rounded-xl bg-gradient-to-br from-accent to-accent-ink" />
+        <div className="mt-2 h-2 w-3/4 rounded-full bg-foreground/70" />
+        <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-foreground/25" />
+      </div>
+    </div>
+  )
+}
+
+export const emptyActionClass = `${btn} border hover:bg-muted`
 
 /** Shared full-page message for 404 and errors. */
 function StatusPage({ code, title, body, children }: { code: string; title: string; body: string; children?: React.ReactNode }) {

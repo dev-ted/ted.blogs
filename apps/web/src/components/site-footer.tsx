@@ -35,7 +35,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="mx-auto max-w-6xl px-4 pb-10 font-mono text-xs text-muted-foreground sm:px-6">
-        © {new Date().getFullYear()} Ted. Built with Payload and TanStack Start.
+        © {new Date().getFullYear()} Ted. All rights reserved.
       </div>
     </footer>
   )

@@ -9,7 +9,7 @@ import { PostGrid } from '@/components/post-grid'
 import { PostMeta } from '@/components/post-meta'
 import { PostThumb } from '@/components/post-thumb'
 import { SearchForm } from '@/components/search-form'
-import { EmptyState, PostGridSkeleton } from '@/components/states'
+import { EmptyState, PostGridSkeleton, emptyActionClass } from '@/components/states'
 import { pageFromSearch } from '@/lib/format'
 import { imageProps } from '@/lib/payload/image'
 import { getHome } from '@/lib/payload/queries'
@@ -29,7 +29,7 @@ export const Route = createFileRoute('/')({
     return {
       hero: first,
       top: featured.filter((p) => p.id !== first?.id).slice(0, 3),
-      latest: { ...latest, docs: first ? latest.docs.slice(1) : latest.docs },
+      latest,
     }
   },
   head: ({ loaderData }) => {
@@ -45,7 +45,7 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   const { hero, top, latest } = Route.useLoaderData()
-  const empty = !hero && !latest.docs.length
+  const empty = latest.totalDocs === 0
 
   return (
     <main id="main">
@@ -54,14 +54,35 @@ function HomePage() {
 
       {empty ? (
         <div className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
-          <EmptyState title="Nothing published yet" body="Posts will appear here as soon as the first one is published in the studio." />
+          <EmptyState
+            title="First post coming soon"
+            body="Notes on interfaces, design engineering and the web platform are on the way. Follow along so you don't miss it."
+            action={
+              <a href="/rss.xml" className={emptyActionClass}>
+                Follow by RSS
+              </a>
+            }
+          />
         </div>
       ) : (
         <>
           {top.length > 0 && <TopPosts posts={top} />}
           <section aria-labelledby="latest-title" className="mx-auto mt-24 max-w-6xl px-4 sm:px-6">
             <SectionHeading id="latest-title">{latest.page === 1 ? 'Latest' : `Latest, page ${latest.page}`}</SectionHeading>
-            <PostGrid posts={latest.docs} empty={<EmptyState title="That's everything" body="There are no more posts on this page." />} />
+            <PostGrid
+              posts={latest.docs}
+              empty={
+                <EmptyState
+                  title="You've reached the end"
+                  body="There are no posts on this page. The newest ones are back at the start."
+                  action={
+                    <Link to="/" className={emptyActionClass}>
+                      Back to the latest posts
+                    </Link>
+                  }
+                />
+              }
+            />
             <Pagination page={latest.page} totalPages={latest.totalPages} />
           </section>
         </>
