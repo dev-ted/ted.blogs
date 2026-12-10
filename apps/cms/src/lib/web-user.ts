@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import type { Payload } from 'payload'
 
-const email = 'web@ted.blogs.local'
+import { WEB_USER_EMAIL as email } from '../access'
 
 /**
  * A login-less user whose API key the web app uses (drafts, view counts). Created or re-keyed from

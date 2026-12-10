@@ -1,11 +1,13 @@
 import type { CollectionConfig } from 'payload'
 
+import { editorWrites } from '../access'
+
 import { slugField } from '../fields/slug'
 import { revalidateHooks } from '../hooks/revalidate'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
-  access: { read: () => true },
+  access: { read: () => true, ...editorWrites },
   admin: { useAsTitle: 'title', group: 'Taxonomy', defaultColumns: ['title', 'tint', 'slug'] },
   hooks: revalidateHooks,
   fields: [

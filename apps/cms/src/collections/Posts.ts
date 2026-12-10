@@ -10,6 +10,7 @@ import {
   lexicalHTMLField,
 } from '@payloadcms/richtext-lexical'
 
+import { editorWrites } from '../access'
 import { codeBlock } from '../blocks/code'
 import { slugField } from '../fields/slug'
 import { revalidateHooks } from '../hooks/revalidate'
@@ -31,6 +32,7 @@ export const Posts: CollectionConfig = {
   access: {
     // Anonymous readers only ever see published posts; the web app's API key can read drafts.
     read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    ...editorWrites,
   },
   endpoints: [
     {

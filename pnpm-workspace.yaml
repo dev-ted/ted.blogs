@@ -3,3 +3,7 @@ packages:
   - packages/*
 allowBuilds:
   esbuild: true
+# Patched versions of transitive deps flagged by `pnpm audit` (via Payload's packages).
+overrides:
+  dompurify: ^3.5.1
+  happy-dom: ^21.0.4

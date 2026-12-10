@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { getCookie, getRequestHeader, getRequestIP, setResponseHeader } from '@tanstack/react-start/server'
 import { createHash } from 'node:crypto'
 
+import { secretMatches } from '@/lib/secret'
 import { PUBLIC_CACHE } from '@/start'
 
 import { PayloadError, baseUrl, payloadFetch } from './client'
@@ -48,7 +49,7 @@ const edgeCache = () => setResponseHeader('Cache-Control', PUBLIC_CACHE)
 /** True when the visitor came through /api/preview with the right secret. */
 const isPreview = () => {
   const secret = process.env.PREVIEW_SECRET
-  return Boolean(secret) && getCookie(PREVIEW_COOKIE) === secret
+  return secretMatches(getCookie(PREVIEW_COOKIE), secret)
 }
 
 export const getHome = createServerFn({ method: 'GET' })

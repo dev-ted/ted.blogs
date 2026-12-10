@@ -11,4 +11,27 @@ const cacheTag = createMiddleware().server(async ({ next }) => {
   return next()
 })
 
-export const startInstance = createStart(() => ({ requestMiddleware: [cacheTag] }))
+const cmsOrigin = (() => {
+  try {
+    return new URL(process.env.PAYLOAD_URL ?? '').origin
+  } catch {
+    return ''
+  }
+})()
+
+const SECURITY_HEADERS: Record<string, string> = {
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  // Only the CMS may frame the blog (live preview); everything else is refused.
+  'Content-Security-Policy': `frame-ancestors 'self' ${cmsOrigin}; base-uri 'self'; object-src 'none'`.replace('  ', ' '),
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+}
+
+const securityHeaders = createMiddleware().server(async ({ next }) => {
+  const result = await next()
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) result.response.headers.set(key, value)
+  return result
+})
+
+export const startInstance = createStart(() => ({ requestMiddleware: [securityHeaders, cacheTag] }))

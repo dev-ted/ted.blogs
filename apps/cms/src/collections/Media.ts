@@ -1,14 +1,17 @@
 import type { CollectionConfig } from 'payload'
 
+import { editorWrites } from '../access'
+
 import { revalidateHooks } from '../hooks/revalidate'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  access: { read: () => true },
+  access: { read: () => true, ...editorWrites },
   admin: { group: 'Content' },
   hooks: revalidateHooks,
   upload: {
-    mimeTypes: ['image/*'],
+    // Raster only: SVG can carry scripts.
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'],
     // Cloudinary serves every size through URL transforms; nothing is resized here.
     disableLocalStorage: true,
     focalPoint: false,
