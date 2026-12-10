@@ -1,0 +1,14 @@
+{
+  "name": "ted.blogs",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter cms --filter web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "post:import": "pnpm --filter cms post:import",
+    "gen:types": "pnpm --filter cms generate:types"
+  }
+}

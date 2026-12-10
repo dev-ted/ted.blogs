@@ -1,0 +1,7 @@
+{
+  "name": "@ted/types",
+  "private": true,
+  "type": "module",
+  "types": "./payload-types.ts",
+  "exports": { ".": "./payload-types.ts" }
+}

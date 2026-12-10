@@ -1,0 +1,482 @@
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Interflect CI (see /Users/teddy/Developer/lms/BRAND.md): neutrals, one teal reflection, rare coral. */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #14b8a6;
+  --accent-foreground: #0a0a0a;
+  --accent-ink: #0f766e;
+  --coral: #f25f5c;
+  --destructive: #dc2626;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #14b8a6;
+  --radius: 0.625rem;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Deep teal for the newsletter panel, in both themes. */
+  --deep: #0b3836;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --accent: #2dd4bf;
+  --accent-foreground: #0a0a0a;
+  --accent-ink: #2dd4bf;
+  --coral: #ff7a78;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #2dd4bf;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02);
+  --deep: #072624;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-coral: var(--coral);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-deep: var(--deep);
+  --shadow-card: var(--shadow-card);
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Display headings: Instrument Sans, set big and tight. */
+@utility font-display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+@utility pressable {
+  transition: transform 160ms var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Category tints for card thumbnails. Set data-tint on the element. */
+[data-tint] {
+  --tint: #14b8a6;
+}
+[data-tint="violet"] {
+  --tint: #8b5cf6;
+}
+[data-tint="coral"] {
+  --tint: #f25f5c;
+}
+[data-tint="amber"] {
+  --tint: #f59e0b;
+}
+[data-tint="sky"] {
+  --tint: #0ea5e9;
+}
+[data-tint="ink"] {
+  --tint: #737373;
+}
+
+/* The hero headline's reflection: the Interflect idea (a shape and its teal reflection) set in type.
+   It surfaces once on load. */
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: scaleY(-1) translateY(12px);
+  }
+}
+.reflection {
+  transform: scaleY(-1);
+  color: var(--accent);
+  opacity: 0.45;
+  mask-image: linear-gradient(to top, black, transparent 70%);
+  animation: surface 1200ms var(--ease-out) 750ms backwards;
+  user-select: none;
+}
+/* Hero load sequence: lines rise out of a mask, the waterline draws, the reflection surfaces.
+   Transform and clip only (no opacity on the text), so it never delays the LCP paint. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(24px);
+  }
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  & > span {
+    display: block;
+    animation: rise 900ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+.hero-waterline {
+  transform-origin: left;
+  animation: draw 1100ms var(--ease-in-out) 250ms backwards;
+}
+.hero-card {
+  animation: lift 900ms var(--ease-out) 150ms backwards;
+}
+
+/* Scroll reveals, in CSS only: no JavaScript, nothing hidden before hydration, and anything already
+   on screen at load is fully shown. Browsers without scroll-driven animations just show it. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-duration: 1ms; /* MDN: Firefox needs a non-zero duration; Chrome ignores it here. */
+    animation-timeline: view(); /* after the shorthand, which resets it */
+    animation-range: entry 5% entry 45%;
+  }
+}
+
+/* Search: results that appear while typing ease in; rows that stay put don't re-animate. */
+.search-row {
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.search-field {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--border);
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    z-index: 1;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+  }
+  &:focus-within::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Header search panel: drops from the top while the page behind blurs (native <dialog>). */
+.search-dialog {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: min(80svh, 720px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 0 28px 28px;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.12);
+  opacity: 0;
+  transform: translateY(-16px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 280ms var(--ease-out),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+  &[open] {
+    opacity: 1;
+    transform: none;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+  }
+  &::backdrop {
+    background: rgb(10 10 10 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background 280ms var(--ease-out),
+      backdrop-filter 280ms var(--ease-out),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+  &[open]::backdrop {
+    background: rgb(10 10 10 / 0.25);
+    backdrop-filter: blur(14px);
+    @starting-style {
+      background: rgb(10 10 10 / 0);
+      backdrop-filter: blur(0);
+    }
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+}
+
+/* Long-form article body, rendered from Payload's HTML. */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 68ch;
+
+  /* Payload wraps the HTML in a .payload-richtext div. */
+  & > * + *,
+  & .payload-richtext > * + * {
+    margin-top: 1.25em;
+  }
+  & h2,
+  & h3,
+  & h4 {
+    scroll-margin-top: 6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  & h2 {
+    font-size: 1.75rem;
+    margin-top: 2.2em;
+  }
+  & h3 {
+    font-size: 1.375rem;
+    margin-top: 1.8em;
+  }
+  & h4 {
+    font-size: 1.125rem;
+    margin-top: 1.6em;
+  }
+  & a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  & a:hover {
+    text-decoration-thickness: 2px;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.25em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & li::marker {
+    color: var(--muted-foreground);
+  }
+  & blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25em;
+  }
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+  & :not(pre) > code {
+    background: var(--muted);
+    border-radius: 6px;
+    padding: 0.15em 0.4em;
+  }
+  & pre {
+    background: #0d1117 !important; /* Shiki inlines its theme background; keep ours. */
+    color: #e6edf3;
+    border-radius: calc(var(--radius) + 4px);
+    padding: 1.25rem;
+    overflow-x: auto;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+  & figure.code {
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--deep) 60%, transparent);
+    border-radius: calc(var(--radius) + 4px);
+    background: #0d1117;
+  }
+  & figure.code pre {
+    border-radius: 0;
+    margin: 0;
+  }
+  & figure.code figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+    background: var(--deep);
+    color: #b7d3cf;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  & .code-copy {
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    color: #e6f2f0;
+    background: rgb(255 255 255 / 0.08);
+    transition: background-color 150ms ease, transform 160ms ease-out;
+  }
+  & .code-copy:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+  & .code-copy:active {
+    transform: scale(0.97);
+  }
+  & figure img {
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--radius) + 4px);
+    border: 1px solid var(--border);
+  }
+  & figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  & hr {
+    border-color: var(--border);
+    margin-block: 2.5em;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  & th,
+  & td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.6em 0.75em;
+    text-align: left;
+  }
+}

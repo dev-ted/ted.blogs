@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Interflect CI for the Payload admin. Payload's own styles sit in @layer payload-default,
+   so these unlayered overrides win without !important. */
+:root {
+  --brand-teal: #14b8a6;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --style-radius-s: 6px;
+  --style-radius-m: 10px;
+  --style-radius-l: 14px;
+
+  /* Neutral scale: paper #fff → ink #171717 → #0a0a0a */
+  --color-base-0: #ffffff;
+  --color-base-50: #fafafa;
+  --color-base-100: #f5f5f5;
+  --color-base-150: #ededed;
+  --color-base-200: #e5e5e5;
+  --color-base-250: #dbdbdb;
+  --color-base-300: #d4d4d4;
+  --color-base-350: #bcbcbc;
+  --color-base-400: #a3a3a3;
+  --color-base-450: #8c8c8c;
+  --color-base-500: #737373;
+  --color-base-550: #636363;
+  --color-base-600: #525252;
+  --color-base-650: #484848;
+  --color-base-700: #404040;
+  --color-base-750: #333333;
+  --color-base-800: #262626;
+  --color-base-850: #1f1f1f;
+  --color-base-900: #171717;
+  --color-base-950: #0a0a0a;
+  --color-base-1000: #000000;
+
+  /* Payload's "success" scale drives positive accents; make it the brand teal. */
+  --color-success-50: #f0fdfa;
+  --color-success-100: #ccfbf1;
+  --color-success-150: #b4f7e8;
+  --color-success-200: #99f6e4;
+  --color-success-250: #7eeedb;
+  --color-success-300: #5eead4;
+  --color-success-350: #45dfc9;
+  --color-success-400: #2dd4bf;
+  --color-success-450: #20c6b2;
+  --color-success-500: #14b8a6;
+  --color-success-550: #10a495;
+  --color-success-600: #0d9488;
+  --color-success-650: #0f857a;
+  --color-success-700: #0f766e;
+  --color-success-750: #11655f;
+  --color-success-800: #115e59;
+  --color-success-850: #134e4a;
+  --color-success-900: #123f3c;
+  --color-success-950: #042f2e;
+}
+
+html[data-theme='dark'] {
+  --brand-teal: #2dd4bf;
+}
+
+/* Pill buttons, per the brand. */
+.btn {
+  border-radius: 999px;
+}
+
+.btn--style-primary {
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand-teal) 35%, transparent);
+}
+
+/* Login lockup */
+.ted-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--theme-text);
+  font-family: var(--font-body);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+
+  &__dot {
+    color: var(--brand-teal);
+  }
+}
+
+.ted-icon {
+  display: inline-flex;
+  color: var(--theme-text);
+}
+
+/* The login screen: plain, with the deep teal the blog's hero uses as a band along the top. */
+.template-minimal {
+  background-color: var(--theme-bg);
+  border-top: 6px solid #0b3836;
+}
