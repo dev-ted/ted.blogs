@@ -19,6 +19,7 @@ import { Route as ApiPreviewRouteImport } from './routes/api/preview'
 import { Route as ApiRevalidateRouteImport } from './routes/api/revalidate'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
+import { Route as NewsletterConfirmRouteImport } from './routes/newsletter.confirm'
 import { Route as OgSlugRouteImport } from './routes/og.$slug'
 import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
 import { Route as TagsSlugRouteImport } from './routes/tags.$slug'
@@ -73,6 +74,11 @@ const CategoriesSlugRoute = CategoriesSlugRouteImport.update({
   path: '/categories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterConfirmRoute = NewsletterConfirmRouteImport.update({
+  id: '/newsletter/confirm',
+  path: '/newsletter/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OgSlugRoute = OgSlugRouteImport.update({
   id: '/og/$slug',
   path: '/og/$slug',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/api/revalidate': typeof ApiRevalidateRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
+  '/newsletter/confirm': typeof NewsletterConfirmRoute
   '/og/$slug': typeof OgSlugRoute
   '/posts/$slug': typeof PostsSlugRoute
   '/tags/$slug': typeof TagsSlugRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/api/revalidate': typeof ApiRevalidateRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
+  '/newsletter/confirm': typeof NewsletterConfirmRoute
   '/og/$slug': typeof OgSlugRoute
   '/posts/$slug': typeof PostsSlugRoute
   '/tags/$slug': typeof TagsSlugRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/api/revalidate': typeof ApiRevalidateRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
+  '/newsletter/confirm': typeof NewsletterConfirmRoute
   '/og/$slug': typeof OgSlugRoute
   '/posts/$slug': typeof PostsSlugRoute
   '/tags/$slug': typeof TagsSlugRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/api/revalidate'
     | '/authors/$slug'
     | '/categories/$slug'
+    | '/newsletter/confirm'
     | '/og/$slug'
     | '/posts/$slug'
     | '/tags/$slug'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/api/revalidate'
     | '/authors/$slug'
     | '/categories/$slug'
+    | '/newsletter/confirm'
     | '/og/$slug'
     | '/posts/$slug'
     | '/tags/$slug'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/api/revalidate'
     | '/authors/$slug'
     | '/categories/$slug'
+    | '/newsletter/confirm'
     | '/og/$slug'
     | '/posts/$slug'
     | '/tags/$slug'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ApiRevalidateRoute: typeof ApiRevalidateRoute
   AuthorsSlugRoute: typeof AuthorsSlugRoute
   CategoriesSlugRoute: typeof CategoriesSlugRoute
+  NewsletterConfirmRoute: typeof NewsletterConfirmRoute
   OgSlugRoute: typeof OgSlugRoute
   PostsSlugRoute: typeof PostsSlugRoute
   TagsSlugRoute: typeof TagsSlugRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter/confirm': {
+      id: '/newsletter/confirm'
+      path: '/newsletter/confirm'
+      fullPath: '/newsletter/confirm'
+      preLoaderRoute: typeof NewsletterConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/og/$slug': {
       id: '/og/$slug'
       path: '/og/$slug'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRevalidateRoute: ApiRevalidateRoute,
   AuthorsSlugRoute: AuthorsSlugRoute,
   CategoriesSlugRoute: CategoriesSlugRoute,
+  NewsletterConfirmRoute: NewsletterConfirmRoute,
   OgSlugRoute: OgSlugRoute,
   PostsSlugRoute: PostsSlugRoute,
   TagsSlugRoute: TagsSlugRoute,

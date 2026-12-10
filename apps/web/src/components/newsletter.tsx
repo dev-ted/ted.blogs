@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { subscribe } from '@/lib/newsletter'
 
@@ -6,13 +6,17 @@ type Status = { state: 'idle' | 'sending' } | { state: 'done' } | { state: 'erro
 
 export function Newsletter() {
   const [status, setStatus] = useState<Status>({ state: 'idle' })
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const email = new FormData(e.currentTarget).get('email')
+    const form = new FormData(e.currentTarget)
     setStatus({ state: 'sending' })
     try {
-      const res = await subscribe({ data: email })
+      const res = await subscribe({ data: { email: form.get('email'), website: form.get('website'), elapsed: Date.now() - shownAt.current } })
       setStatus(res.ok ? { state: 'done' } : { state: 'error', message: res.message })
     } catch {
       setStatus({ state: 'error', message: 'Could not subscribe right now. Try again in a minute.' })
@@ -31,13 +35,15 @@ export function Newsletter() {
           </div>
           {status.state === 'done' ? (
             <p role="status" className="rounded-xl border border-white/15 bg-white/5 p-5 text-white">
-              You're subscribed. The next post will land in your inbox.
+              Almost there. Check your inbox for a confirmation link; it works for 48 hours.
             </p>
           ) : (
             <form onSubmit={onSubmit} className="space-y-3" noValidate>
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
+              {/* Honeypot: hidden from people and screen readers, filled in by bots. */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
               <div className="relative">
                 <input
                   id="newsletter-email"

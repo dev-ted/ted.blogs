@@ -68,6 +68,7 @@ Delete the sample posts once you have real ones.
 | `PAYLOAD_API_KEY` | API key of the "Web app (preview)" user, created by the seed script or by hand in Admin → Users → Enable API key. Server-side only. |
 | `PREVIEW_SECRET` / `REVALIDATE_SECRET` | Same values as the CMS |
 | `RESEND_API_KEY` / `RESEND_SEGMENT_ID` | Newsletter sign-ups (Resend contacts; segment optional) |
+| `NEWSLETTER_FROM` (optional) | Sender of the sign-up confirmation email. Default `ted.blogs <blog@frontendted.co.za>`; the domain must be verified in Resend. |
 
 ## Scripts
 
@@ -104,3 +105,13 @@ Both subdomains share `frontendted.co.za`, so the preview cookie works inside th
 ## Project skills
 
 `.claude/skills` holds the `shadcn`, `migrate-radix-to-base` and `ui-sdk` agent skills (installed with `npx skills add`).
+
+## Newsletter sign-ups
+
+Double opt-in, with nothing stored until the reader confirms:
+
+1. The form emails a signed link to `/newsletter/confirm`. It expires after 48 hours and is signed with a key derived from `REVALIDATE_SECRET`.
+2. On that page the reader presses **Confirm subscription**, and only then are they added to Resend contacts. It's a button rather than an automatic confirm, because mail scanners open links on their own.
+
+Spam protection: a hidden honeypot field, a minimum time on screen, and per-IP and per-email limits. The limits are held in memory on each server instance, so they're best effort.
+
