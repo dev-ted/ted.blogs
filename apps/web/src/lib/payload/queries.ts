@@ -54,18 +54,9 @@ const isPreview = () => {
 
 export const getHome = createServerFn({ method: 'GET' })
   .validator((page: number) => page)
-  .handler(async ({ data: page }) => {
+  .handler(({ data: page }) => {
     edgeCache()
-    const [latest, featured] = await Promise.all([
-      fetchPosts({ page }),
-      payloadFetch<Paginated<PostSummary>>('posts', {
-        ...listSelect,
-        where: { and: [published, { featured: { equals: true } }] },
-        sort: '-publishedAt',
-        limit: 4,
-      }),
-    ])
-    return { latest, featured: featured.docs }
+    return fetchPosts({ page })
   })
 
 export const getPost = createServerFn({ method: 'GET' })

@@ -183,9 +183,6 @@ export interface Post {
   categories?: (number | Category)[] | null;
   tags?: (number | Tag)[] | null;
   publishedAt?: string | null;
-  /**
-   * Show under "Top posts".
-   */
   featured?: boolean | null;
   /**
    * Readers on the blog, counted once per browser per day.

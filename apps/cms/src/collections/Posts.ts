@@ -128,7 +128,8 @@ export const Posts: CollectionConfig = {
     { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'tags', type: 'relationship', relationTo: 'tags', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'publishedAt', type: 'date', index: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
-    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', description: 'Show under "Top posts".' } },
+    // Unused since the home page became one list; hidden rather than dropped to avoid a migration.
+    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { hidden: true } },
     {
       name: 'views',
       type: 'number',

@@ -198,11 +198,6 @@
     transform: scaleX(0);
   }
 }
-@keyframes lift {
-  from {
-    transform: translateY(24px);
-  }
-}
 .hero-line {
   display: block;
   overflow: hidden;
@@ -217,9 +212,6 @@
 .hero-waterline {
   transform-origin: left;
   animation: draw 1100ms var(--ease-in-out) 250ms backwards;
-}
-.hero-card {
-  animation: lift 900ms var(--ease-out) 150ms backwards;
 }
 
 /* Scroll reveals, in CSS only: no JavaScript, nothing hidden before hydration, and anything already
