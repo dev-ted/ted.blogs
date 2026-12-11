@@ -1,6 +1,6 @@
 ---
 title: Give your AI coding agent frontend design skills
-excerpt: "I gave an AI coding agent the same brief twelve times to see what frontend design skills change: which to install, what to write yourself, and how to check it."
+excerpt: "I gave an AI coding agent the same brief nine times. Without skills I got card dashboards. With the right skills I got the same finished-looking product screen every time."
 categories: [frontend]
 references:
   - title: Improving frontend design through Skills
@@ -73,31 +73,57 @@ references:
     accessed: 2026-12-10
 ---
 
-I asked an AI coding agent for the same landing page three times and got the same design three times. A frontend design skill improved it, but the three new pages still matched each other. What made the page look like it belonged to one particular shop was a 30-line file of decisions that I had to make myself.
+I asked an AI coding agent to build the same invoices screen nine times. Without skills I got card dashboards. With one general design skill I got bolder card dashboards. With that skill, a second one for detail and a page of rules I wrote myself, I got the same calm, finished-looking screen three times out of three.
 
-The short version: install a general design skill, write a small project skill with your own decisions, name both in `CLAUDE.md` so they load, and have a fresh session review screenshots. The rest of this post shows what each step changed over twelve runs and one review.
+Same model, same prompt, same data. I'll use the second run of each setup throughout. Here it is without skills:
+
+<!-- image: bala-1-no-skills.png: Invoices screen built without skills: a summary card with a three-colour bar, two red-edged cards for overdue invoices, each with two buttons, and a side column of clients with progress bars. -->
+
+And with all three:
+
+<!-- image: bala-3-full-set.png: Invoices screen built with all three skills: the total and a plain list of invoices grouped by due date on the left, and the selected invoice on the right, drawn as a white sheet of paper with one green button above it. -->
+
+The short version: a general design skill helps, and a small project skill with your own decisions helps most. Name both in `CLAUDE.md` so they load, and make the agent look at its own screenshots. The rest of this post shows what each step changed.
 
 I assume you already use a coding agent such as Claude Code, Codex or Grok Build (which was Cursor [until the end of November](https://forum.cursor.com/t/cursor-is-now-grok-build/179623)). My examples use Claude Code 2.1.330. The install commands need Node 22.20 or later.
 
-## The same page, three times
+## The test
 
-The brief was for an invented shop:
+Bala is an invoicing app I made up for this. This is the whole prompt:
 
 ```text title="prompt.txt"
-Build a landing page for Kasi Cycles, a bicycle repair shop in Soweto that fixes commuter bikes while you wait. Include the services with prices (puncture repair R60, brake service R180, full service R450), the opening hours (Mon to Sat, 07:00 to 18:00) and a way to book. Write it as a single self-contained index.html with no JavaScript libraries.
+Build the invoices screen for Bala, an invoicing app for freelancers in South Africa. The person using it wants to know who owes them money and what to chase today. Today is Friday 11 December 2026. The account belongs to Zodwa Khumalo, a designer in Durban.
+
+They need to see what they're owed, find an invoice, open it, mark it as paid and send a reminder. Use this data:
+
+INV-041, Mokoena Architects, Website redesign (final), R48 500, due 20 Nov 2026, unpaid
+INV-043, Umlazi Coffee Co, Menu and packaging, R12 750, due 4 Dec 2026, unpaid
+INV-044, Naledi Travel, Booking flow prototype, R31 200, due 14 Dec 2026, unpaid
+INV-045, Fourie & Daughters, Monthly retainer, R18 000, due 15 Dec 2026, unpaid
+INV-046, Karoo Solar, Dashboard design, R64 000, due 8 Jan 2027, unpaid
+INV-047, Mokoena Architects, Hosting 2027, R4 800, due 15 Jan 2027, unpaid
+INV-042, Naledi Travel, Discovery workshop, R15 000, paid 2 Dec 2026
+INV-040, Karoo Solar, Brand refresh, R27 500, paid 24 Nov 2026
+INV-039, Umlazi Coffee Co, Shop signage, R9 200, paid 10 Nov 2026
+
+Write it as a single index.html with no JavaScript libraries. Google Fonts are fine.
 ```
 
-Each run was a fresh, non-interactive Claude Code session using Sonnet 5.5, in its own folder:
+I ran it three times with no skills, three times with Anthropic's `frontend-design`, and three times with the full set. Each run was a fresh, non-interactive Claude Code session using Sonnet 5.5, in its own folder:
 
 ```bash
-claude -p "$(cat prompt.txt)" --model claude-sonnet-5-5 --setting-sources project --strict-mcp-config --permission-mode acceptEdits --tools "Read,Write,Edit,Skill" --output-format stream-json --verbose > log.jsonl
+claude -p "$(cat prompt.txt)" --model claude-sonnet-5-5 --setting-sources project --strict-mcp-config --permission-mode acceptEdits --tools "Read,Write,Edit,Skill,Bash" --allowedTools "Bash(./shot.sh)" --output-format stream-json --verbose > log.jsonl
 ```
 
-`--setting-sources project` kept my personal skills and settings out of it, and `--strict-mcp-config` did the same for MCP servers. The agent could only read, write and edit files and load skills. Claude Code's built-in skills were still there. The last two flags save a log of everything the agent did, which turned out to matter.
+`--setting-sources project` kept my personal skills and settings out of it, and `--strict-mcp-config` did the same for MCP servers. Every folder's `CLAUDE.md` named the same screenshot script, and all nine runs used it to look at their own page. For the runs with no skills I also removed the `Skill` tool, because in a trial run Claude had loaded a design skill that comes built in.
 
-All three pages had a dark green header, a yellow button, a line drawing of a bicycle, a cream background and three rounded cards for the prices. The green was `#0f5c45` twice and `#0f5c46` once.
+These are all nine, untouched:
 
-Anthropic's post on [improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) calls this distributional convergence. A model picks likely tokens, and the likely design choices are the safe ones that turn up everywhere in its training data. When that post came out in November 2025 the typical result was Inter and a purple gradient. My runs had neither, but they still agreed with each other.
+<!-- image: bala-4-all-nine.png: Nine screenshots in three rows. The no-skills row and the frontend-design row show card dashboards in different colours. The full-set row shows three nearly identical screens with a list beside a paper invoice. -->
+
+The top row is competent. Nothing looks broken and the totals are right. But you've seen this screen before: a big number, a bar in red, amber and something pale, then rounded white cards, with a reminder button repeated on every overdue invoice.
+
+Anthropic's post on [improving frontend design through skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) calls this distributional convergence. A model picks likely tokens, and the likely design choices are the safe ones that turn up everywhere in its training data.
 
 ## What a skill is
 
@@ -121,22 +147,17 @@ Anthropic's [`frontend-design`](https://github.com/anthropics/skills/tree/main/s
 npx skills add anthropics/skills --skill frontend-design -a claude-code
 ```
 
-I ran the same prompt three more times with that skill in the project. Claude loaded it every time without being told to, and the pages changed a lot:
+Claude loaded it in all three runs without being told to. Here's the second run:
 
-| | Without the skill | With `frontend-design` |
-| --- | --- | --- |
-| Prices | Three rounded cards | A ruled price list (one run framed it in a yellow panel) |
-| Background | Cream | White or near-white |
-| Headline | All capitals in two runs; one phrase picked out in yellow in two | Large, sentence case, one colour |
-| Drawing | A whole bicycle | One big wheel with a patch on the tyre |
+<!-- image: bala-2-frontend-design.png: Invoices screen built with frontend-design: a large total on the left and a bright yellow panel on the right holding two white cards for overdue invoices, each with two buttons. -->
 
-I think the second set is better. The headline does its job at a glance and the prices are easier to compare. But look at what the three runs shared: a blue header, yellow accents, the same heavy type and the same wheel. The skill had moved the agent from one default to another.
+It has more nerve: a yellow panel tells you where to look, and the other two runs put the total on a dark band across the top. Look past the colour, though, and it's the same page: a big number, a three-part bar, "Chase today", and cards with two buttons each. The skill changed the styling, not the structure.
 
-Anthropic's post warns about this too: tell a model to avoid its usual font and it may settle on a different favourite. A general skill can't know what makes *your* product look like itself.
+A general skill can push an agent away from its defaults, but it can't know how *your* product should work.
 
 ## Add skills for narrower jobs
 
-I kept these out of the test, but I have them installed or wrote them, and each does a different job:
+A general design skill covers the look. These cover narrower jobs. I used the first in the full-set runs. The rest I have installed or wrote:
 
 - **Motion and detail.** Emil Kowalski's [`emil-design-eng`](https://github.com/emilkowalski/skills) has specific rules for easing, duration and when not to animate at all.
 - **Awkward data.** `break-ui`, from the same repo, feeds a component long names, missing fields and empty lists, then reports what broke.
@@ -155,52 +176,79 @@ Read a skill before you install it. It's a set of instructions your agent will f
 
 In [Agents with Taste](https://emilkowal.ski/ui/agents-with-taste), Emil Kowalski's advice is to work out why a design choice feels right, then write that reason down as a strict rule for the agent. John Phamous, writing about [Vercel's product design skill](https://vercel.com/blog/teaching-agents-product-design-at-vercel), makes the point that agents need decisions they can observe: "Destructive actions use Verb + Noun" is usable, and "Buttons should be clear" isn't.
 
-Here's the whole skill I wrote for the bike shop:
+Here's the whole skill I wrote for Bala:
 
-```markdown title=".claude/skills/kasi-ui/SKILL.md"
+```markdown title=".claude/skills/bala-ui/SKILL.md"
 ---
-name: kasi-ui
-description: Interface rules for the Kasi Cycles site. Use whenever creating, changing or reviewing anything a visitor sees, including pages, components, styles and copy. Not for backend-only work.
+name: bala-ui
+description: Interface rules for Bala, the invoicing app. Use whenever creating, changing or reviewing anything a user sees, including screens, components, styles and copy. Not for backend-only work.
 ---
 
-# Kasi Cycles UI
+# Bala UI
 
-The reference is the shop's painted sign: black lettering on a white wall, with one red. These decisions are settled. Follow them over any general design guidance.
+Bala is a quiet desk with one sheet of paper on it. The interface stays flat and neutral so the money and the invoice stand out. These decisions are settled. Follow them over any general design guidance.
 
-## Colour
+## Layout
 
-- Define `--wall: #ffffff`, `--paint: #141414`, `--line: #d4d4d4` and `--red: #c4161c` in `:root`. Use no other colours, and no raw colour values outside `:root`.
-- Red marks the booking action and nothing else. If everything is red, nobody finds the button.
+- Lead with one number, the total owed, and one bar split in proportion to overdue, due soon and later. No row of stat cards: four equal boxes say nothing matters most.
+- List invoices as rows grouped by when the money is due: Overdue, Next 7 days, Later, Paid. People chase by date, not by invoice number.
+- On wide screens, the selected invoice sits beside the list as a sheet of A4 paper (`aspect-ratio: 210 / 297`), tall enough to fill the window and fixed while the list scrolls. Set it like a real invoice: sender and number at the top, client and dates, the line item, then the total at the foot of the page. The empty space in the middle is what makes it read as paper. Its actions sit above it.
+- Select the most overdue invoice on load. On a phone, the list comes first and the sheet opens over it.
+- No sidebar and no navigation to screens that don't exist.
 
-## Layout and type
+## Type
 
-- Services and prices go in a `<table>`, not cards. People compare prices down a column.
-- Prices use `font-variant-numeric: tabular-nums` and align right.
-- Square corners everywhere. The sign has no rounded boxes.
-- Headings are sentence case, in one colour.
+- One family, Geist, weights 400, 500 and 600. Sizes 12, 13, 14, 16, 20 and 44px only.
+- The total owed is the only 44px text on the screen. Tighten its tracking to -0.03em.
+- Amounts use `font-variant-numeric: tabular-nums`, align right and read `R48 500`.
+- Sentence case everywhere. No uppercase labels.
 
-## Forms
+## Colour and depth
 
-- Every field has a visible `<label>`. Placeholder text is not a label.
-- Buttons and inputs are at least 44px tall. People book on a phone, standing next to the bike.
-- An error message sits next to its field and says how to fix it.
+- `--desk: #f4f4f2`, `--paper: #ffffff`, `--ink: #1b1b18`, `--ink-2: #6a6a63`, `--line: #e4e4df`, `--green: #0d6b4f`, `--red: #b3261e`. Use no other colours, apart from `--ink` at lower opacity for hover and selection.
+- Red means overdue and nothing else. Green is the primary action and money received.
+- Status is a word in plain text, such as "21 days late". No coloured pills: nine pills in a column is confetti.
+- Only the sheet of paper has a shadow, in two soft layers. Everything else is separated by space or one hairline.
+
+## Behaviour
+
+- Each screen has one filled button. For an overdue invoice that's "Send reminder"; "Mark as paid" is secondary.
+- Marking as paid updates the total, the bar and the groups at once, and shows a message with Undo. No confirmation dialog.
+- Arrow keys move through the list. Focus is always visible.
+- Movement only explains a change, lasts under 250ms, and respects `prefers-reduced-motion`.
 
 ## Before you finish
 
-Check the page against each rule above. Report any rule you broke or could not check.
+1. Run `./shot.sh`, then open `shot-375.png` and `shot-1440.png`.
+2. Look for text that wraps badly, columns that don't line up, dead space and anything cut off. Fix it and take new screenshots. Do this at least twice.
+3. Check the page against every rule above and report any you broke.
 ```
 
-The colours matter less than three other things. The description says when to use the skill and when not to, because that's all the agent sees before deciding whether to load it. Several rules carry a reason: "People compare prices down a column" helps with the next table too, which the rule never mentions. And the file ends with a check, so the agent has to go back over its work and admit what it couldn't verify.
+The most important line is the first one under the title: a quiet desk with one sheet of paper on it. Most of the rules below it follow from that picture. It's why the invoice is drawn as a page, why only the page has a shadow, and why there are no coloured pills.
 
-I ran the prompt three more times with both skills in the project. All three pages used exactly those four colours, put the prices in a table and kept every corner square. I measured the form controls in Chrome at 375px wide, and each one was 48px tall.
+Three other things make it work. The description says when to use the skill and when not to, because that's all the agent sees before deciding whether to load it. Many of the rules carry a reason: "People chase by date, not by invoice number" helps with the next list too. And it ends with a check, so the agent has to go back over its work and report what it broke.
 
-The pages were also a bit dull: one narrow column with modest type. The logs explained it. Each skill an agent loads shows up as a `Skill` call, so you can search for them:
+## What the full set changed
 
-```bash
-grep -o '"name":"Skill","input":{[^}]*}' log.jsonl
-```
+The biggest change is the layout. All six pages from the other two setups repeat the reminder button on each overdue invoice. With the project skill, the list is only a list. The invoice itself sits beside it, so you can read what you're chasing before you chase it, and there's one reminder button on the screen. One no-skills run also put the invoice's details in a side card, but kept a button on every overdue row as well.
 
-Claude had loaded `kasi-ui` in all three runs and `frontend-design` in none of them.
+It holds up on a phone as well. On the left is the page built without skills. The other two are the full set, showing the list and then an open invoice:
+
+<!-- image: bala-5-phone.png: Three phone screens. The no-skills page stacks cards with repeated buttons. The full-set page shows a plain list of invoices, then one invoice open as a sheet of paper with its buttons above it. -->
+
+The code got tidier too. I counted the different solid hex colours and the font sizes in each file, one figure per run:
+
+| | No skills | `frontend-design` | Full set |
+| --- | --- | --- | --- |
+| Hex colours | 24, 18, 15 | 21, 15, 16 | 7, 7, 7 |
+| Font sizes | 15, 11, 8 | 11, 11, 16 | 6, 6, 6 |
+| Arrow keys move through the list | No | No | Yes |
+| Time per run | 1.7 to 2.2 min | 2.7 to 2.9 min | 2.6 to 3.1 min |
+| Cost per run | $0.28 to $0.40 | $0.48 to $0.54 | $0.53 to $0.61 |
+
+The seven colours and six sizes are exactly the ones in the skill. I also scripted the full-set pages in Chrome: marking an invoice as paid, undoing it, searching and moving with the arrow keys worked in all three.
+
+The times and costs are the ones Claude Code reported. On average, the full set took about a minute longer than no skills and cost about 70% more.
 
 ## Make sure the skill loads
 
@@ -213,54 +261,48 @@ Having a skill installed doesn't mean it gets used. Vercel ran into this when [t
 | Skill, plus an instruction in `AGENTS.md` to use it | 79% |
 | Docs index placed directly in `AGENTS.md` | 100% |
 
-Those are Vercel's numbers, from its own Next.js 16 evals. With the skill merely installed, the agent never opened it in 56% of cases. Those evals tested framework knowledge, not design, but the fix carries over: put the instruction in a file the agent always reads. For Claude Code that's `CLAUDE.md`. I added this one:
+Those are Vercel's numbers, from its own Next.js 16 evals. With the skill merely installed, the agent never opened it in 56% of cases. Those evals tested framework knowledge, not design, but the fix carries over: put the instruction in a file the agent always reads. For Claude Code that's `CLAUDE.md`. The full-set runs had this line in theirs:
 
 ```markdown title="CLAUDE.md"
-When a task changes what visitors see, load both the `frontend-design` and `kasi-ui` skills before writing code. Where they disagree, `kasi-ui` wins.
+When a task changes what users see, load the `frontend-design`, `emil-design-eng` and `bala-ui` skills before writing code. Where they disagree, `bala-ui` wins.
 ```
 
-Three more runs, and this time Claude loaded both skills in every one. The colours, table and square corners held. The pages were bold again, with huge black lettering and heavy rules, and two of them had a framed header that looks like a painted sign. They varied more as well. One opened with the shop's name in enormous letters over two lines; the other two led with a headline about fixing your bike while you wait, each laid out differently.
+Claude loaded all three skills in every one of those runs. With several skills installed and no line like that, don't count on it. In an earlier test with a different project skill, Claude loaded mine in three runs out of three and `frontend-design` in none of them. The log shows you what happened, because each skill an agent loads appears as a `Skill` call:
 
-That's the setup I'd use: a general skill, a project skill, and a line in `CLAUDE.md` that loads both.
+```bash
+grep -o '"name":"Skill","input":{[^}]*}' log.jsonl
+```
 
-Keep that file short, though. Claude Code's [best practices](https://code.claude.com/docs/en/best-practices) point out that every line in it takes some attention on every task. Put the pointer there and the detail in the skill.
+Keep `CLAUDE.md` short, though. Claude Code's [best practices](https://code.claude.com/docs/en/best-practices) point out that every line in it takes some attention on every task. Put the pointer there and the detail in the skill.
 
 ## Make the agent look at the page
 
-Every page so far was written blind. Claude said so itself: in all twelve reports it admitted it hadn't checked the page in a browser. And it showed. One of those last three pages has its footer line jammed right up against the booking button, because a class selector on the same element cancelled its top margin.
+I got this wrong the first time. In an earlier round, the runs without the project skill weren't allowed to take screenshots, because I hadn't told them which command they could use. Two of the three pages without skills came out like this, with the first line jammed up against the header:
 
-You can give it a browser through [Claude Code's Chrome integration](https://code.claude.com/docs/en/chrome), or something as small as this script, which uses Chrome's headless mode. The path is for macOS:
+<!-- image: bala-6-jammed.png: Top of an invoices page where the words "You're owed" sit right up against the bottom edge of the white header, with almost no space between them. -->
+
+One of the `frontend-design` pages had the same problem. I threw that round away, because it wasn't a fair comparison, and told every run about the same script. I didn't see that fault in any of the nine pages above.
+
+Screenshots and skills fix different things. Looking at the page caught the jammed header, but it didn't make the no-skills pages any less generic.
+
+This is the script. It uses Chrome's headless mode, and the path is for macOS:
 
 ```bash title="shot.sh"
 #!/bin/bash
-# Screenshot index.html at phone and desktop widths.
+# Screenshot index.html at phone and desktop sizes.
 chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-for width in 375 1280; do
-  echo "<body style='margin:0'><iframe src='index.html' style='border:0;width:${width}px;height:2400px'></iframe>" > "frame-$width.html"
-  "$chrome" --headless --hide-scrollbars --user-data-dir="$(mktemp -d)" --window-size="$((width > 500 ? width : 500)),2400" \
-    --screenshot="$PWD/shot-$width.png" "file://$PWD/frame-$width.html" 2>/dev/null
-  echo "shot-$width.png"
+for size in 375x812 1440x900; do
+  w=${size%x*} h=${size#*x}
+  echo "<body style='margin:0'><iframe src='index.html' style='border:0;width:${w}px;height:${h}px'></iframe>" > "frame-$w.html"
+  "$chrome" --headless --hide-scrollbars --force-device-scale-factor=2 --virtual-time-budget=4000 --user-data-dir="$(mktemp -d)" \
+    --window-size="$((w > 500 ? w : 500)),$h" --screenshot="$PWD/shot-$w.png" "file://$PWD/frame-$w.html" 2>/dev/null
+  echo "shot-$w.png"
 done
 ```
 
-The script loads the page in a frame of the width I want, because headless Chrome wouldn't make its own window narrower than 500px.
+It loads the page in a frame of the width I want, because headless Chrome wouldn't make its own window narrower than 500px. Claude Code also has a [Chrome integration](https://code.claude.com/docs/en/chrome) if you'd rather give the agent a real browser.
 
-Use a fresh session for the review, not the one that wrote the page. Prithvi Rajasekaran's [post on harness design](https://www.anthropic.com/research/harness-design-long-running-apps) at Anthropic describes agents praising their own mediocre work, design especially. Rajasekaran found it far easier to make a separate evaluator sceptical than to make the author self-critical.
-
-I tried it on one of the blue pages from the `frontend-design` runs, using the same model with the Bash, Read and Edit tools and this prompt:
-
-```text
-You did not write this page. Run ./shot.sh, then read shot-375.png and shot-1280.png. List what looks wrong, with the width you saw it at. Fix index.html, run ./shot.sh again and look at the new screenshots before you report. Change nothing that isn't broken.
-```
-
-The review found one problem. At 375px, the opening-hours status in the header squeezed the shop's name onto two lines. The fix was one declaration:
-
-```diff title="index.html"
--  .brand { font-size: 1.6rem; text-decoration: none; }
-+  .brand { font-size: 1.6rem; text-decoration: none; white-space: nowrap; }
-```
-
-Nothing in the source looks wrong there; you have to see it rendered. The reviewer also told me the phone screenshot stopped before the submit button, so it hadn't checked that part. That's my script's 2,400px limit; use a taller frame for a longer page.
+For anything that matters, use a fresh session to review the page, not the one that wrote it. Prithvi Rajasekaran's [post on harness design](https://www.anthropic.com/research/harness-design-long-running-apps) at Anthropic describes agents praising their own mediocre work, design especially. Rajasekaran found it far easier to make a separate evaluator sceptical than to make the author self-critical.
 
 Screenshots only show one state, so ask for the others by name: empty, loading, error, long text, keyboard focus.
 
@@ -270,11 +312,15 @@ An icon button with no accessible name doesn't need an agent's judgement. [Verce
 
 ## Where this falls short
 
-- **My test is small.** It was one prompt, one model and three runs per setup, and I judged the looks myself. Treat it as an example. For a skill you rely on, the Claude Code docs describe [comparing runs with and without it](https://code.claude.com/docs/en/skills) on several realistic prompts.
-- **Skills go stale.** The current `frontend-design` file names cream backgrounds and identical rounded cards among the giveaways, where the 2025 advice was about Inter and purple gradients. Whatever everyone installs becomes the next default.
-- **This blog isn't exempt.** The same file says that fading and sliding every section into view reads as generated. Headings and cards here [do something very close to that](/posts/scroll-reveals-in-pure-css). I kept the movement small, but the point stands.
-- **The decisions are still yours.** The agent followed "black lettering, white wall, one red" faithfully, but it didn't come up with it.
+- **My test is small.** It was one prompt, one model and three runs per setup, and I judged the looks myself. For a skill you rely on, the Claude Code docs describe [comparing runs with and without it](https://code.claude.com/docs/en/skills) on several realistic prompts.
+- **I had a head start.** I wrote the project skill knowing what the screen was for, tried it, and tightened the rules for the sheet of paper before the runs you see here. That's how you'd use one in practice, but it isn't a blind test.
+- **The rules weren't followed perfectly.** Two of the three full-set runs reported that the amounts under the bar weren't right-aligned, as the skill asks. The third had the same problem in part and didn't mention it.
+- **They aren't finished products.** The reminder isn't really sent, and the full-set pages forget everything on reload, although the other six saved changes in the browser. The invoice has no bank details either, because the prompt didn't give any.
+- **Skills go stale.** The current `frontend-design` file names cream backgrounds and identical rounded cards among the giveaways. Whatever everyone installs becomes the next default.
+- **The decisions are still yours.** The agent built the desk and the sheet of paper well, but it didn't come up with them.
 
 ## Try it on one screen
 
-Pick a screen where you keep leaving the same review comments. Write down five of them as rules with reasons, save them as a project skill, add the line to `CLAUDE.md` or `AGENTS.md`, and run the same prompt before and after.
+Pick a screen where you keep leaving the same review comments. Write them down as rules with reasons, save them as a project skill, name it in `CLAUDE.md` or `AGENTS.md` as shown above, and run the same prompt before and after.
+
+*Updated 11 December 2026: the first version of this post used a simpler test, a bike shop landing page. I replaced it with this one.*
